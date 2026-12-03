@@ -7,6 +7,8 @@ import { TOPICS, TOPIC_CATEGORIES, topicsForSkills } from "@/lib/topics";
 import { useProfile } from "@/lib/profile";
 import { PageHeader } from "@/components/ui";
 
+const SHOW_INTERACTIVE_COURSES = false; // set to true to show the interactive courses section again
+
 const COURSES = [
   {
     href: "/learning/scikit-learn",
@@ -50,6 +52,7 @@ export default function LearningPage() {
         )}
       </section>
 
+      {SHOW_INTERACTIVE_COURSES && (
       <section>
         <h2 className="mb-4 text-lg font-semibold">Interactive courses</h2>
         <div className="grid gap-4 md:grid-cols-2">
@@ -66,6 +69,7 @@ export default function LearningPage() {
           ))}
         </div>
       </section>
+      )}
 
       <section>
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
